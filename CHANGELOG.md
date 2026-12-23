@@ -11,6 +11,7 @@
 ### Fixed
 
 - Builds with Go 1.26.12 and `golang.org/x/net` v0.65.0, which closes the reachable vulnerabilities in Go 1.26.8 and the older `x/net`. (#13)
+- Updates the `brotli`, `klauspost/compress` and OpenTelemetry libraries, which closes their reachable vulnerabilities (GO-2026-6865, GO-2026-6888, GO-2026-6974). (#13)
 
 ## [0.2.5]
 
