@@ -1,12 +1,17 @@
 # Changelog
 
-## [0.2.6-rc.1]
+## [0.2.6]
 
 ### Changed
 
-- Updates `go-flokicoin` to v0.26.4-rc.1, `flokicoin-neutrino` to v0.17.3-rc.1,
-  `walletd` to v0.2.4-rc.1 and `lightning-onion` to v1.0.5-rc.1, taking the
+- Updates `go-flokicoin` to v0.26.4, `flokicoin-neutrino` to v0.17.3,
+  `walletd` to v0.2.4 and `lightning-onion` to v1.0.5, taking the
   latest Flokicoin libraries. (#12)
+
+### Fixed
+
+- Builds with Go 1.26.12 and `golang.org/x/net` v0.65.0, which closes the reachable vulnerabilities in Go 1.26.8 and the older `x/net`. (#13)
+- Updates the `brotli`, `klauspost/compress` and OpenTelemetry libraries, which closes their reachable vulnerabilities (GO-2026-6865, GO-2026-6888, GO-2026-6974). (#13)
 
 ## [0.2.5]
 
