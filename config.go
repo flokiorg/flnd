@@ -85,7 +85,6 @@ const (
 	defaultLetsEncryptListen             = ":80"
 
 	defaultTorSOCKSPort            = 9050
-	defaultTorDNSHost              = "ln.myfloki.com"
 	defaultTorDNSPort              = 53
 	defaultTorControlPort          = 9051
 	defaultTorV3PrivateKeyFilename = "v3_onion_private_key"
@@ -346,7 +345,6 @@ var (
 	defaultFlokicoindDir = chainutil.AppDataDir(FlokicoinChainName, false)
 
 	defaultTorSOCKS   = net.JoinHostPort("localhost", strconv.Itoa(defaultTorSOCKSPort))
-	defaultTorDNS     = net.JoinHostPort(defaultTorDNSHost, strconv.Itoa(defaultTorDNSPort))
 	defaultTorControl = net.JoinHostPort("localhost", strconv.Itoa(defaultTorControlPort))
 
 	// bitcoindEsimateModes defines all the legal values for bitcoind's
@@ -733,7 +731,6 @@ func DefaultConfig() Config {
 		HistoricalSyncInterval:        discovery.DefaultHistoricalSyncInterval,
 		Tor: &lncfg.Tor{
 			SOCKS:   defaultTorSOCKS,
-			DNS:     defaultTorDNS,
 			Control: defaultTorControl,
 		},
 		net: &tor.ClearNet{},
@@ -1206,9 +1203,9 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 	}
 	cfg.Tor.SOCKS = socks.String()
 
-	// We'll only attempt to normalize and resolve the DNS host if it hasn't
-	// changed, as it doesn't need to be done for the default.
-	if cfg.Tor.DNS != defaultTorDNS {
+	// There is no default DNS server for Tor: normalize and resolve it only
+	// when one is given.
+	if cfg.Tor.DNS != "" {
 		dns, err := lncfg.ParseAddressString(
 			cfg.Tor.DNS, strconv.Itoa(defaultTorDNSPort),
 			cfg.net.ResolveTCPAddr,

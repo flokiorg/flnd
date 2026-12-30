@@ -843,28 +843,10 @@ var (
 	//
 	// TODO(roasbeef): extend and collapse these and chainparams.go into
 	// struct like chaincfg.Params.
-	ChainDNSSeeds = map[chainhash.Hash][][2]string{
-		FlokicoinMainnetGenesis: {
-			{
-				"nodes.ln.myfloki.com",
-				"soa.nodes.ln.myfloki.com",
-			},
-		},
-
-		FlokicoinTestnetGenesis: {
-			{
-				"test.nodes.ln.myfloki.com",
-				"soa.test.nodes.ln.myfloki.com",
-			},
-		},
-
-		FlokicoinSignetGenesis: {
-			{
-				"signet.nodes.ln.myfloki.com",
-				"soa.signet.nodes.ln.myfloki.com",
-			},
-		},
-	}
+	//
+	// Flokicoin has none yet, so nodes find each other through the channel
+	// graph, or through the servers given with --flokicoin.dnsseed.
+	ChainDNSSeeds = map[chainhash.Hash][][2]string{}
 )
 
 // checkOutboundPeersBitcoind checks the number of outbound peers connected to

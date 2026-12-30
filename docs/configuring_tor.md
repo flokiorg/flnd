@@ -76,7 +76,7 @@ $  ./lnd -h
 Tor:
       --tor.active                                            Allow outbound and inbound connections to be routed through Tor
       --tor.socks=                                            The host:port that Tor's exposed SOCKS5 proxy is listening on (default: localhost:9050)
-      --tor.dns=                                              The DNS server as host:port that Tor will use for SRV queries - NOTE must have TCP resolution enabled (default: soa.nodes.ln.myfloki.com:53)
+      --tor.dns=                                              The DNS server as host:port that Tor will use for SRV queries - NOTE must have TCP resolution enabled
       --tor.streamisolation                                   Enable Tor stream isolation by randomizing user credentials for each connection.
       --tor.control=                                          The host:port that Tor is listening on for Tor control connections (default: localhost:9051)
       --tor.targetipaddress=                                  IP address that Tor should use as the target of the hidden service
@@ -95,7 +95,8 @@ is required in order to be able to properly automatically bootstrap a set of
 peer connections. The `tor` daemon doesn't currently support proxying `SRV`
 queries over Tor. So instead, we need to connect directly to the authoritative
 DNS server over TCP, in order query for `SRV` records that we can use to
-bootstrap our connections.
+bootstrap our connections. It has no default: set it together with a seed server
+of your own (`--flokicoin.dnsseed`). Without them, connect to a first peer by hand.
 
 Inbound connections are possible due to `lnd` automatically creating an onion
 service. A path to save the onion service's private key can be specified with
