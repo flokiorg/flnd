@@ -21,10 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version-file: go.mod
           cache: true
@@ -46,3 +46,65 @@ jobs:
           EXCLUDE_REGEX='/chainntnfs/bitcoindnotify$|/chainntnfs/test/btcd$|/chainntnfs/test/neutrino$|/lnwallet/test/neutrino$|/invoices$|/sqldb$|/routing/chainview$'
           PKGS=$(go list -tags="${{ env.BUILD_TAGS }}" ./... | grep -vE "$EXCLUDE_REGEX")
           go test -tags="${{ env.BUILD_TAGS }}" -timeout 20m $PKGS
+
+  # flnd has no default for tor.dns. This starts it with Tor on and without that
+  # setting, on mainnet with a throwaway wallet, and waits until it answers.
+  tor-start:
+    name: Start with Tor on
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          go build -tags="${{ env.BUILD_TAGS }}" -o "$RUNNER_TEMP/bin/" ./cmd/flnd ./cmd/flncli
+
+      - name: Start Tor
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tor
+          sudo systemctl restart tor
+          for i in $(seq 1 60); do
+            if curl -sf --max-time 10 --socks5-hostname localhost:9050 https://check.torproject.org/api/ip | grep -q '"IsTor":true'; then
+              echo "Tor works"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::Tor itself didn't connect, so this says nothing about flnd"
+          exit 1
+
+      - name: Start flnd and wait for its answer
+        run: |
+          DIR="$RUNNER_TEMP/flnd"
+          "$RUNNER_TEMP/bin/flnd" --lnddir="$DIR" --flokicoin.mainnet --flokicoin.node=neutrino \
+            --fee.url=https://lokichain.info/api/v1/fees/recommended \
+            --noseedbackup --tor.active > "$RUNNER_TEMP/flnd.log" 2>&1 &
+          PID=$!
+          for i in $(seq 1 60); do
+            if ! kill -0 "$PID" 2>/dev/null; then
+              echo "::error::flnd stopped while starting"
+              tail -n 60 "$RUNNER_TEMP/flnd.log"
+              exit 1
+            fi
+            STATE=$("$RUNNER_TEMP/bin/flncli" --lnddir="$DIR" state 2>/dev/null || true)
+            if echo "$STATE" | grep -qE '"(RPC_ACTIVE|SERVER_ACTIVE)"'; then
+              echo "$STATE"
+              grep -i 'tor' "$RUNNER_TEMP/flnd.log" | head -n 10 || true
+              kill "$PID"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::flnd didn't answer within 3 minutes"
+          tail -n 60 "$RUNNER_TEMP/flnd.log"
+          exit 1
