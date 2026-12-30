@@ -119,10 +119,10 @@ github.com/felixge/httpsnoop v1.0.4 h1:NFTV2Zj1bL4mc9sqWACXbQFVBBg2W3GPvqp8/ESS2
 github.com/felixge/httpsnoop v1.0.4/go.mod h1:m8KPJKqk1gH5J9DgRY2ASl2lWCfGKXixSwevea8zH2U=
 github.com/fergusstrange/embedded-postgres v1.33.0 h1:ka8vmRpm4IDsES7NPXQ/NThAp1fc/f+crcXYjCW7wK0=
 github.com/fergusstrange/embedded-postgres v1.33.0/go.mod h1:w0YvnCgf19o6tskInrOOACtnqfVlOvluz3hlNLY7tRk=
-github.com/flokiorg/flokicoin-neutrino v0.17.3 h1:MAGAEWhgGKX52snBAkonFDTunpHpk5jUkBrvB06cSc8=
-github.com/flokiorg/flokicoin-neutrino v0.17.3/go.mod h1:u0tbYS4Fvd6be0mQpnTbnycYIxQLw0l+NE7cwOyU78M=
-github.com/flokiorg/go-flokicoin v0.26.4 h1:remy3GAVbdaLi/wwJgZcjqL13Z2r9xDpHQhLeUyz0YE=
-github.com/flokiorg/go-flokicoin v0.26.4/go.mod h1:6xAM1sjgIfYZlCpUscfm6RZ5nGA+Vqf+QfvXpMvTUmA=
+github.com/flokiorg/flokicoin-neutrino v0.17.4 h1:6AlQ7weHGDjrFOnUAcFJcu1PC51vvs0LODGRsYbFhE4=
+github.com/flokiorg/flokicoin-neutrino v0.17.4/go.mod h1:Zq2ssojmq8epeg7Q6Jci8oDu8+mrqHlu0VUlPwQNijA=
+github.com/flokiorg/go-flokicoin v0.26.5 h1:03QXKvIYd+mqnL+WJvWCYBY4dcsQOoSvxOpZamGAYZU=
+github.com/flokiorg/go-flokicoin v0.26.5/go.mod h1:6xAM1sjgIfYZlCpUscfm6RZ5nGA+Vqf+QfvXpMvTUmA=
 github.com/flokiorg/go-socks v0.0.0-20170105172521-4720035b7bfd h1:+ronJTVUGaH8N/VRXwZLi5Sou7Ty41piC05oKHNehdc=
 github.com/flokiorg/go-socks v0.0.0-20170105172521-4720035b7bfd/go.mod h1:YSmQVJwQclEkeLWZjbFO3MFVAycIO/fTCTvDs1jRzaE=
 github.com/flokiorg/lightning-onion v1.0.5 h1:9E7dF2g4Iy7uiZBiP3+3Nkil6BCu4ukPPalLWQHfh5c=
