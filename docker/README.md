@@ -373,7 +373,7 @@ lnd$ lncli --network=regtest walletbalance
 Note: The address `2N1NQzFjCy1NnpAH3cT4h4GoByrAAkiH7zu` is just a random example. Feel free to use an address generated from your `lnd` wallet to send coins to yourself.
 
 ### Questions
-[![Irc](https://img.shields.io/badge/chat-on%20libera-brightgreen.svg)](https://web.libera.chat/#lnd)
+Our community is on Nostr, and [the way in opens soon](https://docs.flokicoin.org/join).
 
 * How to see `alice` | `bob` | `btcd` | `lnd` | `bitcoind` logs?
 ```shell

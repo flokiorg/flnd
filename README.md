@@ -60,9 +60,7 @@ at [api.lightning.community](https://api.lightning.community). A set of develope
 resources including guides, articles, example applications and community resources can be found at:
 [docs.lightning.engineering](https://docs.lightning.engineering).
 
-Finally, we also have an active
-[Slack](https://lightning.engineering/slack.html) where protocol developers, application developers, testers and users gather to
-discuss various aspects of `lnd` and also Lightning in general.
+Our community is on Nostr, and [the way in opens soon](https://docs.flokicoin.org/join).
 
 First-time contributors are [highly encouraged to start with code review
 first](docs/review.md), before creating their own Pull Requests.
@@ -73,11 +71,6 @@ first](docs/review.md), before creating their own Pull Requests.
 
 ## Docker
   To run lnd from Docker, please see the main [Docker instructions](docs/DOCKER.md)
-
-## IRC
-  * irc.libera.chat
-  * channel #lnd
-  * [webchat](https://web.libera.chat/#lnd)
 
 ## Safety
 
@@ -97,4 +90,4 @@ GitHub issue.
 
 ## Further reading
 * [Step-by-step send payment guide with docker](https://github.com/lightningnetwork/lnd/tree/master/docker)
-* [Contribution guide](https://github.com/lightningnetwork/lnd/blob/master/docs/code_contribution_guidelines.md)
+* [Contribution guide](docs/code_contribution_guidelines.md)
