@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.7]
+
+### Fixed
+
+- A new node no longer looks for other Lightning nodes at names under
+  `nodes.ln.myfloki.com`, which don't exist. Seed servers given with
+  `--flokicoin.dnsseed` still work.
+
 ## [0.2.6]
 
 ### Changed
