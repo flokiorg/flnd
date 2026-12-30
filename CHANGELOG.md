@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- A light wallet with no saved peers finds its first node through the start
+  addresses again: takes `go-flokicoin` v0.26.5 and `flokicoin-neutrino` v0.17.4,
+  which ask them by their plain name and add `seed.flokicoin.org`.
 - A new node no longer looks for other Lightning nodes at names under
   `nodes.ln.myfloki.com`, which don't exist. Seed servers given with
   `--flokicoin.dnsseed` still work.

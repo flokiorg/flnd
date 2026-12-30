@@ -8,8 +8,8 @@ require (
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
 	github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.0
 	github.com/fergusstrange/embedded-postgres v1.33.0
-	github.com/flokiorg/flokicoin-neutrino v0.17.3
-	github.com/flokiorg/go-flokicoin v0.26.4
+	github.com/flokiorg/flokicoin-neutrino v0.17.4
+	github.com/flokiorg/go-flokicoin v0.26.5
 	github.com/flokiorg/walletd v0.2.4
 	github.com/golang-migrate/migrate/v4 v4.19.1
 	github.com/golangci/plugin-module-register v0.1.2
